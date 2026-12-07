@@ -87,3 +87,18 @@ trend while the stop caps the loss if the trend breaks.
 - The bot cannot beat a practice-fitted schedule on the practice board; its
   edge is only on the unseen final window, where fitted schedules trade
   blindly at fixed steps and pay ~0.6% per switch.
+
+## Submitter verification (r3, independent)
+
+- Determinism 2x MATCH: `python3 -P -s main.py` from a different cwd on the
+  practice candles, identical SHA-256
+  e2ce725ae9184a9eb7b68292afa9a5f8f1a712ee64b7247346442a0d0ccbed29,
+  864 decision lines, exit 0 both runs.
+- Single trade confirmed: buy ETH 100% at step 48, held to the final close.
+- Score claim independently reproduced from the candles: fill at the step-49
+  open, exit fee at the final close, final 1.0883 BTC, worst drawdown 1.81%,
+  score 1.0686 BTC.
+- Files verified: main.py 5,472 bytes, README with 3 live make.fun badges,
+  LICENSE MIT; clean tree.
+- A local score is not server evidence; the final rank comes only from the
+  Dec 11–14 final window.
