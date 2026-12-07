@@ -76,3 +76,24 @@ the churn that the 0.6% round-trip fee punishes.
   second rally later in the window.
 - The entry fires at most once per 12 hours, so a rally that starts and
   ends between two checks is missed entirely.
+
+## Independent verification (submitter, r2)
+
+Re-run from scratch by the submitter before submission, on the exact
+committed `main.py` (sha256
+`821ca4bc554ac6ded343b8630f3ee7aa01c6afe84da3bcbd066554f9f13258d7`):
+
+- Determinism: two full-window runs of the real `main.py` through the
+  NDJSON protocol are byte-identical.
+- Mode-2 protocol replay: score 1.0335, final 1.0540 BTC, worst
+  drawdown 1.95%, 3 trades, fees 0.0030 BTC — exactly the builder's claim.
+- Cold-start walk-forward (fresh bot per 96-step regime): 1.0000 /
+  1.0000 / 1.0335 — identical to the history-seeded run.
+- Security audit: no `eval`, `new Function`, `child_process`, `exec`,
+  `spawn`, subprocess or network access anywhere in the entry; the only
+  `http` strings are the required `make.fun/badge` links in README.md.
+- Two failed commands in the builder's research session were both in the
+  throwaway research script (`-r2-work/research.py`, not in the entry):
+  a transient `MemoryError` while building quoted prices, and an
+  `IndexError` in a validation bot's 96-step lookback — neither touches
+  `main.py`, and the replay above re-verifies the entry end to end.
